@@ -1,0 +1,45 @@
+{
+  "name": "dsh-window-compaction",
+  "version": "0.1.4",
+  "description": "DSH 0.4 window-scoped async context compaction: precompute the older history in the background ahead of a 35% target, protect the latest turn, and let the native preset engine commit with zero extra model calls.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/host/index.js",
+  "exports": {
+    ".": "./src/host/index.js",
+    "./client": "./client.js",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "src",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md",
+    "icon.svg",
+    "locale",
+    "docs"
+  ],
+  "engines": {
+    "dsh": "^0.4.0-rc.1",
+    "node": ">=22.12.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  }
+}

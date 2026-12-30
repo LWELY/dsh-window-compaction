@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Window compaction",
+    "description": "Enable per session in the Compaction tab. Keep 1–100 recent turns. A background summary starts at 32% and is reused at 35% when ready; while it runs, the conversation continues and the plugin never adds a foreground summary. Native auto-compaction remains the final safety net. Disabling discards the draft."
+  }
+}
