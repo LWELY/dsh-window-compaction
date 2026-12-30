@@ -3,6 +3,20 @@
   "version": "0.1.4",
   "description": "DSH 0.4 window-scoped async context compaction: precompute the older history in the background ahead of a 35% target, protect the latest turn, and let the native preset engine commit with zero extra model calls.",
   "license": "MIT",
+  "homepage": "https://github.com/LWELY/dsh-window-compaction#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LWELY/dsh-window-compaction.git"
+  },
+  "bugs": {
+    "url": "https://github.com/LWELY/dsh-window-compaction/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "context-compaction",
+    "prompt-caching"
+  ],
   "type": "module",
   "main": "./src/host/index.js",
   "exports": {

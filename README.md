@@ -2,6 +2,16 @@
 
 DSH 0.4.0-rc.1 的**窗口级异步上下文压缩**插件。它不替换原生压缩引擎：后台可以提前生成摘要，摘要就绪后在一次原生 `compactRegion()` 事务中交给原生 `summarize()`；锁、稳定性校验、checkpoint 和持久化仍由原生引擎负责。
 
+## 安装
+
+在 DSH 的插件市场搜索 `dsh-window-compaction` 安装；也可以从 [GitHub Releases](https://github.com/LWELY/dsh-window-compaction/releases) 下载预构建的 tarball。当前版本 0.1.4，尚未发布到 npm。
+
+## 数据与网络
+
+- 每个窗口的开关和阈值保存在 `$DSH_HOME/window-compaction/state.json`（默认 `~/.dsh/window-compaction/state.json`）。这里只保存设置，不保存对话原文或摘要正文。
+- 已生成的预摘要只缓存在进程内存，DSH 重启后丢失。
+- 插件本身不发起额外网络请求，也不读取或保存 API Key；后台摘要通过 DSH 当前配置的模型路由生成，会产生相应的模型调用费用。
+
 ## 0.1.4：后台压缩任务号
 
 - 参考苏九儿画坊（AstrBot 的 `sujiuer_draw`）的异步任务方式：提交后立刻返回、后台继续做、对话照常进行、完成后再换入。
